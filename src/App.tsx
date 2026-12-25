@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Silence } from "./features/silence/Silence";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -11,7 +11,7 @@ const STORAGE = {
 };
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => localStorage.getItem(STORAGE.room) ?? "default");
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [durationMinutes, setDurationMinutes] = useState(() =>
     Math.max(1, Number(localStorage.getItem(STORAGE.duration) ?? "20")),
   );
